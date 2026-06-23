@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三年級數學試卷 第6-10單元</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+
+  :root {
+    --pink: #e8445a;
+    --green: #3a9e6e;
+    --yellow: #f5c842;
+    --bg: #fdf8f0;
+    --card: #ffffff;
+    --text: #2c2c2c;
+    --sub: #666;
+    --border: #e0d8cc;
+    --basic-tag: #3a9e6e;
+    --challenge-tag: #e8445a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .site-header {
+    background: var(--pink);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+  }
+  .site-header h1 {
+    color: #fff;
+    font-size: clamp(16px, 3vw, 22px);
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+  .site-header .scope {
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .answer-link {
+    background: #fff;
+    color: var(--pink);
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .answer-link:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+
+  /* Selector bar */
+  .selector-bar {
+    background: #fff;
+    border-bottom: 2px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .selector-bar label {
+    font-weight: 700;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .exam-select {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border: 2px solid var(--pink);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+    min-width: 200px;
+  }
+  .exam-select:focus { outline: 3px solid var(--yellow); }
+
+  .exam-badge {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .badge-basic { background: var(--basic-tag); }
+  .badge-challenge { background: var(--challenge-tag); }
+
+  /* Main content */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+
+  /* Exam header card */
+  .exam-header-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    border: 2px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .exam-title { font-size: 20px; font-weight: 900; }
+  .exam-meta { font-size: 13px; color: var(--sub); margin-top: 4px; }
+  .exam-info-right { text-align: right; }
+  .exam-info-right .score-label { font-size: 13px; color: var(--sub); }
+  .exam-info-right .score-val { font-size: 22px; font-weight: 900; color: var(--pink); }
+
+  /* Section */
+  .section {
+    background: var(--card);
+    border-radius: 16px;
+    border: 2px solid var(--border);
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    background: #f7f2ea;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--pink);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-num.green { background: var(--green); }
+  .section-title { font-weight: 700; font-size: 15px; }
+  .section-points { margin-left: auto; font-size: 13px; color: var(--sub); white-space: nowrap; }
+
+  .section-body { padding: 18px 20px; }
+
+  /* Questions */
+  .q-group { margin-bottom: 16px; }
+  .q-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-weight: 700;
+    min-width: 28px;
+    font-size: 15px;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+  .q-content { flex: 1; min-width: 200px; font-size: 15px; line-height: 1.8; }
+  .blank {
+    display: inline-block;
+    min-width: 48px;
+    border-bottom: 2px solid #333;
+    margin: 0 4px;
+    text-align: center;
+    vertical-align: bottom;
+  }
+  .blank-box {
+    display: inline-block;
+    width: 36px; height: 26px;
+    border: 2px solid #333;
+    margin: 0 3px;
+    vertical-align: middle;
+    text-align: center;
+    line-height: 24px;
+    font-size: 14px;
+  }
+
+  /* Table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 14px;
+  }
+  .data-table th, .data-table td {
+    border: 2px solid #ccc;
+    padding: 7px 10px;
+    text-align: center;
+  }
+  .data-table th { background: #f0e8dc; font-weight: 700; }
+  .data-table td { background: #fff; }
+
+  /* Scale diagram */
+  .scale-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 8px 0;
+  }
+  .scale-item {
+    text-align: center;
+    font-size: 14px;
+  }
+  .scale-svg { display: block; margin: 0 auto 4px; }
+
+  /* Grid for calc */
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+    margin-top: 4px;
+  }
+  .calc-item {
+    background: #fdf8f0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 15px;
+  }
+  .calc-item .ans-space {
+    margin-top: 8px;
+    border-top: 1px dashed #ccc;
+    padding-top: 8px;
+    min-height: 40px;
+  }
+
+  /* Print */
+  @media print {
+    .site-header, .selector-bar { display: none; }
+    .section { break-inside: avoid; }
+    body { background: #fff; }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .exam-header-card { flex-direction: column; }
+    .exam-info-right { text-align: left; }
+    .section-body { padding: 14px; }
+    .calc-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Hidden exams */
+  .exam-paper { display: none; }
+  .exam-paper.active { display: block; }
+
+  .fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    font-size: 14px;
+    line-height: 1.2;
+    margin: 0 2px;
+  }
+  .fraction .num { border-bottom: 1.5px solid #333; padding: 0 3px; }
+  .fraction .den { padding: 0 3px; }
+
+  .note { font-size: 13px; color: var(--sub); margin-bottom: 8px; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+  }
+  @media (max-width: 480px) { .two-col { grid-template-columns: 1fr; } }
+
+  .word-problem {
+    background: #fdf6ee;
+    border-left: 4px solid var(--yellow);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .ans-line {
+    margin-top: 8px;
+    font-weight: 700;
+    color: var(--pink);
+  }
+  .work-space {
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    min-height: 56px;
+    margin-top: 6px;
+    padding: 6px;
+    font-size: 13px;
+    color: #aaa;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div>
+    <h1>🍎 三年級數學試卷</h1>
+    <div class="scope">範圍：第6單元～第10單元（公斤公克・分數加減・乘除應用・小數・報讀表格）</div>
+  </div>
+  <div class="header-right">
+    <a class="answer-link" href="answers.html" target="_blank">📋 查看解答</a>
+  </div>
+</header>
+
+<div class="selector-bar">
+  <label for="examSelect">選擇試卷：</label>
+  <select id="examSelect" class="exam-select" onchange="switchExam()">
+    <option value="1">第 1 份（基礎）</option>
+    <option value="2">第 2 份（基礎）</option>
+    <option value="3">第 3 份（挑戰）</option>
+    <option value="4">第 4 份（挑戰）</option>
+    <option value="5">第 5 份（挑戰）</option>
+    <option value="6">第 6 份（挑戰）</option>
+    <option value="7">第 7 份（挑戰）</option>
+    <option value="8">第 8 份（挑戰）</option>
+    <option value="9">第 9 份（挑戰）</option>
+    <option value="10">第 10 份（挑戰）</option>
+  </select>
+  <span id="currentBadge" class="exam-badge badge-basic">基礎</span>
+</div>
+
+<div class="main">
+
+<!-- ===== 試卷 1 基礎 ===== -->
+<div class="exam-paper active" id="exam-1">
+  <div class="exam-header-card">
+    <div>
+      <div class="exam-title">第 1 份試卷（基礎）</div>
+      <div class="exam-meta">範圍：第6～10單元 ／ 班級：________ 姓名：________</div>
+    </div>
+    <div class="exam-info-right">
+      <div class="score-label">總分</div>
+      <div class="score-val">100 分</div>
+    </div>
+  </div>
+
+  <!-- 一 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">一</div>
+      <div class="section-title">在 <span class="blank-box"></span> 中填入 ＞、＜ 或 ＝</div>
+      <div class="section-points">每題 4 分，共 16 分</div>
+    </div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="q-row"><span class="q-num">(1)</span><span class="q-content">1公斤 <span class="blank-box"></span> 900公克</span></div>
+        <div class="q-row"><span class="q-num">(2)</span><span class="q-content">2000公克 <span class="blank-box"></span> 2公斤</span></div>
+        <div class="q-row"><span class="q-num">(3)</span><span class="q-content"><span class="fraction"><span class="num">3</span><span class="den">5</span></span> <span class="blank-box"></span> <span class="fraction"><span class="num">4</span><span class="den">5</span></span></span></div>
+        <div class="q-row"><span class="q-num">(4)</span><span class="q-content">1.5 <span class="blank-box"></span> 1.8</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 二 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num green">二</div>
+      <div class="section-title">填空題</div>
+      <div class="section-points">每題 4 分，共 20 分</div>
+    </div>
+    <div class="section-body">
+      <div class="q-row"><span class="q-num">(1)</span><span class="q-content">3公斤500公克＝<span class="blank">　　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(2)</span><span class="q-content">4500公克＝<span class="blank">　　</span>公斤<span class="blank">　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(3)</span><span class="q-content">1.6的個位數字是<span class="blank">　</span>，十分位數字是<span class="blank">　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(4)</span><span class="q-content">10個 <span class="fraction"><span class="num">1</span><span class="den">12</span></span> 合起來是 <span class="blank">　　　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(5)</span><span class="q-content">204÷6的商是<span class="blank">　　</span>，驗算：<span class="blank">　　</span>×6＝<span class="blank">　　</span>。</span></div>
+    </div>
+  </div>
+
+  <!-- 三 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">三</div>
+      <div class="section-title">看秤，回答問題</div>
+      <div class="section-points">每題 4 分，共 8 分</div>
+    </div>
+    <div class="section-body">
+      <div class="scale-row">
+        <div class="scale-item">
+          <svg class="scale-svg" width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="55" fill="#fff" stroke="#888" stroke-width="3"/>
+            <text x="60" y="20" text-anchor="middle" font-size="11" fill="#333">0</text>
+            <text x="100" y="40" text-anchor="middle" font-size="10" fill="#333">500</text>
+            <text x="112" y="65" text-anchor="middle" font-size="10" fill="#333">1000</text>
+            <text x="100" y="90" text-anchor="middle" font-size="10" fill="#333">1500</text>
+            <text x="60" y="108" text-anchor="middle" font-size="10" fill="#333">2000</text>
+            <text x="20" y="90" text-anchor="middle" font-size="10" fill="#333">2500</text>
+            <text x="8" y="65" text-anchor="middle" font-size="10" fill="#333">3000</text>
+            <!-- needle pointing ~750g -->
+            <line x1="60" y1="60" x2="95" y2="32" stroke="#e8445a" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="5" fill="#e8445a"/>
+            <text x="60" y="75" text-anchor="middle" font-size="12" fill="#666">公克</text>
+          </svg>
+          <div>(1) 指針指向<span class="blank">　　　</span>公克</div>
+        </div>
+        <div class="scale-item">
+          <svg class="scale-svg" width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="55" fill="#fff" stroke="#888" stroke-width="3"/>
+            <text x="60" y="20" text-anchor="middle" font-size="11" fill="#333">0</text>
+            <text x="100" y="40" text-anchor="middle" font-size="10" fill="#333">500</text>
+            <text x="112" y="65" text-anchor="middle" font-size="10" fill="#333">1000</text>
+            <text x="100" y="90" text-anchor="middle" font-size="10" fill="#333">1500</text>
+            <text x="60" y="108" text-anchor="middle" font-size="10" fill="#333">2000</text>
+            <text x="20" y="90" text-anchor="middle" font-size="10" fill="#333">2500</text>
+            <text x="8" y="65" text-anchor="middle" font-size="10" fill="#333">3000</text>
+            <!-- needle pointing ~2000g -->
+            <line x1="60" y1="60" x2="60" y2="108" stroke="#e8445a" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="5" fill="#e8445a"/>
+            <text x="60" y="75" text-anchor="middle" font-size="12" fill="#666">公克</text>
+          </svg>
+          <div>(2) 指針指向<span class="blank">　　　</span>公克</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 四 計算 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num green">四</div>
+      <div class="section-title">計算看看</div>
+      <div class="section-points">每題 4 分，共 24 分</div>
+    </div>
+    <div class="section-body">
+      <div class="calc-grid">
+        <div class="calc-item">(1) <span class="fraction"><span class="num">2</span><span class="den">7</span></span> ＋ <span class="fraction"><span class="num">3</span><span class="den">7</span></span> ＝<div class="ans-space"></div></div>
+        <div class="calc-item">(2) 1 － <span class="fraction"><span class="num">3</span><span class="den">8</span></span> ＝<div class="ans-space"></div></div>
+        <div class="calc-item">(3) 5.3 ＋ 2.4 ＝<div class="ans-space"></div></div>
+        <div class="calc-item">(4) 7.8 － 3.5 ＝<div class="ans-space"></div></div>
+        <div class="calc-item">(5) 126 ÷ 6 ＝<div class="ans-space"></div></div>
+        <div class="calc-item">(6) 2公斤300公克＋1公斤500公克＝<div class="ans-space"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 五 報讀表格 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">五</div>
+      <div class="section-title">讀讀看（水果重量記錄表）</div>
+      <div class="section-points">每題 4 分，共 16 分</div>
+    </div>
+    <div class="section-body">
+      <table class="data-table">
+        <tr><th>水果</th><th>蘋果</th><th>橘子</th><th>芒果</th><th>香蕉</th></tr>
+        <tr><td>重量（公克）</td><td>320</td><td>185</td><td>430</td><td>260</td></tr>
+      </table>
+      <div class="q-row" style="margin-top:12px"><span class="q-num">(1)</span><span class="q-content">哪種水果最重？<span class="blank">　　</span>，重<span class="blank">　　　</span>公克。</span></div>
+      <div class="q-row"><span class="q-num">(2)</span><span class="q-content">橘子比香蕉輕幾公克？<span class="blank">　　　　</span>公克。</span></div>
+      <div class="q-row"><span class="q-num">(3)</span><span class="q-content">蘋果和橘子合起來共重<span class="blank">　　　　</span>公克。</span></div>
+      <div class="q-row"><span class="q-num">(4)</span><span class="q-content">最重的水果比最輕的水果重<span class="blank">　　　　</span>公克。</span></div>
+    </div>
+  </div>
+
+  <!-- 六 應用 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num green">六</div>
+      <div class="section-title">應用題</div>
+      <div class="section-points">每題 8 分，共 16 分</div>
+    </div>
+    <div class="section-body">
+      <div class="word-problem">
+        (1) 小明有一條繩子，長 <span class="fraction"><span class="num">9</span><span class="den">10</span></span> 公尺，用掉了 <span class="fraction"><span class="num">4</span><span class="den">10</span></span> 公尺，還剩下幾公尺？
+        <div class="work-space">算式：</div>
+        <div class="ans-line">答：還剩下 <span class="blank">　　　　</span> 公尺。</div>
+      </div>
+      <div class="word-problem">
+        (2) 學校買了 5 箱果汁，每箱有 24 瓶，一共買了幾瓶果汁？
+        <div class="work-space">算式：</div>
+        <div class="ans-line">答：共買了 <span class="blank">　　　　</span> 瓶。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 試卷 2 基礎 ===== -->
+<div class="exam-paper" id="exam-2">
+  <div class="exam-header-card">
+    <div>
+      <div class="exam-title">第 2 份試卷（基礎）</div>
+      <div class="exam-meta">範圍：第6～10單元 ／ 班級：________ 姓名：________</div>
+    </div>
+    <div class="exam-info-right">
+      <div class="score-label">總分</div>
+      <div class="score-val">100 分</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">一</div>
+      <div class="section-title">在 <span class="blank-box"></span> 中填入 ＞、＜ 或 ＝</div>
+      <div class="section-points">每題 4 分，共 16 分</div>
+    </div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="q-row"><span class="q-num">(1)</span><span class="q-content">3公斤 <span class="blank-box"></span> 2900公克</span></div>
+        <div class="q-row"><span class="q-num">(2)</span><span class="q-content">1500公克 <span class="blank-box"></span> 1公斤500公克</span></div>
+        <div class="q-row"><span class="q-num">(3)</span><span class="q-content"><span class="fraction"><span class="num">5</span><span class="den">9</span></span> <span class="blank-box"></span> <span class="fraction"><span class="num">4</span><span class="den">9</span></span></span></div>
+        <div class="q-row"><span class="q-num">(4)</span><span class="q-content">2.3 <span class="blank-box"></span> 2.7</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num green">二</div>
+      <div class="section-title">填空題</div>
+      <div class="section-points">每題 4 分，共 20 分</div>
+    </div>
+    <div class="section-body">
+      <div class="q-row"><span class="q-num">(1)</span><span class="q-content">2公斤700公克＝<span class="blank">　　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(2)</span><span class="q-content">3200公克＝<span class="blank">　　</span>公斤<span class="blank">　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(3)</span><span class="q-content">0.9的個位數字是<span class="blank">　</span>，十分位數字是<span class="blank">　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(4)</span><span class="q-content">8個 <span class="fraction"><span class="num">1</span><span class="den">10</span></span> 合起來是 <span class="blank">　　　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(5)</span><span class="q-content">315÷7的商是<span class="blank">　　</span>，驗算：<span class="blank">　　</span>×7＝<span class="blank">　　</span>。</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">三</div>
+      <div class="section-title">看秤，回答問題</div>
+      <div class="section-points">每題 4 分，共 8 分</div>
+    </div>
+    <div class="section-body">
+      <div class="scale-row">
+        <div class="scale-item">
+          <svg class="scale-svg" width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="55" fill="#fff" stroke="#888" stroke-width="3"/>
+            <text x="60" y="20" text-anchor="middle" font-size="11" fill="#333">0</text>
+            <text x="100" y="40" text-anchor="middle" font-size="10" fill="#333">500</text>
+            <text x="112" y="65" text-anchor="middle" font-size="10" fill="#333">1000</text>
+            <text x="100" y="90" text-anchor="middle" font-size="10" fill="#333">1500</text>
+            <text x="60" y="108" text-anchor="middle" font-size="10" fill="#333">2000</text>
+            <text x="20" y="90" text-anchor="middle" font-size="10" fill="#333">2500</text>
+            <text x="8" y="65" text-anchor="middle" font-size="10" fill="#333">3000</text>
+            <!-- needle ~1500g pointing down-right -->
+            <line x1="60" y1="60" x2="100" y2="90" stroke="#3a9e6e" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="5" fill="#3a9e6e"/>
+            <text x="60" y="75" text-anchor="middle" font-size="12" fill="#666">公克</text>
+          </svg>
+          <div>(1) 指針指向<span class="blank">　　　</span>公克</div>
+        </div>
+        <div class="scale-item">
+          <svg class="scale-svg" width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="55" fill="#fff" stroke="#888" stroke-width="3"/>
+            <text x="60" y="20" text-anchor="middle" font-size="11" fill="#333">0</text>
+            <text x="100" y="40" text-anchor="middle" font-size="10" fill="#333">500</text>
+            <text x="112" y="65" text-anchor="middle" font-size="10" fill="#333">1000</text>
+            <text x="100" y="90" text-anchor="middle" font-size="10" fill="#333">1500</text>
+            <text x="60" y="108" text-anchor="middle" font-size="10" fill="#333">2000</text>
+            <text x="20" y="90" text-anchor="middle" font-size="10" fill="#333">2500</text>
+            <text x="8" y="65" text-anchor="middle" font-size="10" fill="#333">3000</text>
+            <!-- needle ~500g -->
+            <line x1="60" y1="60" x2="100" y2="40" stroke="#3a9e6e" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="5" fill="#3a9e6e"/>
+            <text x="60" y="75" text-anchor="middle" font-size="12" fill="#666">公克</text>
+          </svg>
+          <div>(2) 指針指向<span class="blank">　　　</span>公克</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num green">四</div>
+      <div class="section-title">計算看看</div>
+      <div class="section-points">每題 4 分，共 24 分</div>
+    </div>
+    <div class="section-body">
+      <div class="calc-grid">
+        <div class="calc-item">(1) <span class="fraction"><span class="num">4</span><span class="den">9</span></span> ＋ <span class="fraction"><span class="num">3</span><span class="den">9</span></span> ＝<div class="ans-space"></div></div>
+        <div class="calc-item">(2) 1 － <span class="fraction"><span class="num">2</span><span class="den">5</span></span> ＝<div class="ans-space"></div></div>
+        <div class="calc-item">(3) 4.1 ＋ 3.6 ＝<div class="ans-space"></div></div>
+        <div class="calc-item">(4) 6.9 － 2.4 ＝<div class="ans-space"></div></div>
+        <div class="calc-item">(5) 144 ÷ 4 ＝<div class="ans-space"></div></div>
+        <div class="calc-item">(6) 4公斤600公克－2公斤300公克＝<div class="ans-space"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">五</div>
+      <div class="section-title">讀讀看（同學身高記錄表）</div>
+      <div class="section-points">每題 4 分，共 16 分</div>
+    </div>
+    <div class="section-body">
+      <table class="data-table">
+        <tr><th>姓名</th><th>小華</th><th>小美</th><th>小強</th><th>小玲</th></tr>
+        <tr><td>體重（公斤）</td><td>35</td><td>28</td><td>40</td><td>32</td></tr>
+      </table>
+      <div class="q-row" style="margin-top:12px"><span class="q-num">(1)</span><span class="q-content">體重最輕的是誰？<span class="blank">　　</span>，重<span class="blank">　　</span>公斤。</span></div>
+      <div class="q-row"><span class="q-num">(2)</span><span class="q-content">小強比小美重幾公斤？<span class="blank">　　</span>公斤。</span></div>
+      <div class="q-row"><span class="q-num">(3)</span><span class="q-content">小華和小玲合起來共重<span class="blank">　　</span>公斤。</span></div>
+      <div class="q-row"><span class="q-num">(4)</span><span class="q-content">體重最重的比最輕的重幾公斤？<span class="blank">　　</span>公斤。</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num green">六</div>
+      <div class="section-title">應用題</div>
+      <div class="section-points">每題 8 分，共 16 分</div>
+    </div>
+    <div class="section-body">
+      <div class="word-problem">
+        (1) 媽媽買了一塊布，長 <span class="fraction"><span class="num">7</span><span class="den">8</span></span> 公尺，做窗簾用了 <span class="fraction"><span class="num">3</span><span class="den">8</span></span> 公尺，還剩幾公尺？
+        <div class="work-space">算式：</div>
+        <div class="ans-line">答：還剩 <span class="blank">　　　　</span> 公尺。</div>
+      </div>
+      <div class="word-problem">
+        (2) 每盒鉛筆有 8 支，買了 24 盒，共買了幾支鉛筆？
+        <div class="work-space">算式：</div>
+        <div class="ans-line">答：共買了 <span class="blank">　　　　</span> 支。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 試卷 3 挑戰 ===== -->
+<div class="exam-paper" id="exam-3">
+  <div class="exam-header-card">
+    <div>
+      <div class="exam-title">第 3 份試卷（挑戰）</div>
+      <div class="exam-meta">範圍：第6～10單元 ／ 班級：________ 姓名：________</div>
+    </div>
+    <div class="exam-info-right">
+      <div class="score-label">總分</div>
+      <div class="score-val">100 分</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">一</div>
+      <div class="section-title">填空題</div>
+      <div class="section-points">每題 2 分，共 18 分</div>
+    </div>
+    <div class="section-body">
+      <div class="q-row"><span class="q-num">(1)</span><span class="q-content">6023公克＝<span class="blank">　　</span>公斤<span class="blank">　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(2)</span><span class="q-content">10個1和23個0.1合起來是<span class="blank">　　　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(3)</span><span class="q-content">5.7的個位數字是<span class="blank">　</span>，十分位數字是<span class="blank">　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(4)</span><span class="q-content">1－<span class="fraction"><span class="num">3</span><span class="den">11</span></span>＝<span class="blank">　　　</span></span></div>
+      <div class="q-row"><span class="q-num">(5)</span><span class="q-content">252÷7＝36，所以 36×7＝<span class="blank">　　　</span>，252÷36＝<span class="blank">　　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(6)</span><span class="q-content">5個 <span class="fraction"><span class="num">1</span><span class="den">9</span></span> 和 4個 <span class="fraction"><span class="num">1</span><span class="den">9</span></span> 合起來是<span class="blank">　　　</span>個 <span class="fraction"><span class="num">1</span><span class="den">9</span></span>，是<span class="blank">　　　</span>。</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num green">二</div>
+      <div class="section-title">在□中填入 ＞、＜ 或 ＝</div>
+      <div class="section-points">每題 2 分，共 8 分</div>
+    </div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="q-row"><span class="q-num">(1)</span><span class="q-content"><span class="fraction"><span class="num">9</span><span class="den">10</span></span> <span class="blank-box"></span> 0.9</span></div>
+        <div class="q-row"><span class="q-num">(2)</span><span class="q-content"><span class="fraction"><span class="num">7</span><span class="den">10</span></span> <span class="blank-box"></span> <span class="fraction"><span class="num">3</span><span class="den">10</span></span></span></div>
+        <div class="q-row"><span class="q-num">(3)</span><span class="q-content"><span class="fraction"><span class="num">12</span><span class="den">12</span></span> <span class="blank-box"></span> 1</span></div>
+        <div class="q-row"><span class="q-num">(4)</span><span class="q-content">3.0 <span class="blank-box"></span> 2.9</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">三</div>
+      <div class="section-title">算算看</div>
+      <div class="section-points">每題 4 分，共 20 分</div>
+    </div>
+    <div class="section-body">
+      <div class="calc-grid">
+        <div class="calc-item">(1) <span class="fraction"><span class="num">4</span><span class="den">10</span></span> ＋ <span class="fraction"><span class="num">5</span><span class="den">10</span></span> ＝<div class="ans-space"></div></div>
+        <div class="calc-item">(2) 1 － <span class="fraction"><span class="num">7</span><span class="den">12</span></span> ＝<div class="ans-space"></div></div>
+        <div class="calc-item">(3) 10.6 ＋ 5.5 ＝<div class="ans-space"></div></div>
+        <div class="calc-item">(4) 10 － 5.3 ＝<div class="ans-space"></div></div>
+        <div class="calc-item">(5) 84 ÷ 7 ＝<div class="ans-space"></div></div>
+        <div class="calc-item">(6) 97 ÷ 9 ＝<div class="ans-space"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num green">四</div>
+      <div class="section-title">下面是圖書館的每日開放時間表，看表回答問題</div>
+      <div class="section-points">每題 3 分，共 15 分</div>
+    </div>
+    <div class="section-body">
+      <table class="data-table">
+        <tr><th>時段</th><th>週一</th><th>週二</th><th>週三</th><th>週四</th><th>週五</th></tr>
+        <tr><td>上午（9:00～12:00）</td><td>開放</td><td>開放</td><td>休館</td><td>開放</td><td>開放</td></tr>
+        <tr><td>下午（13:00～17:00）</td><td>開放</td><td>休館</td><td>開放</td><td>開放</td><td>休館</td></tr>
+        <tr><td>晚間（18:00～20:00）</td><td>休館</td><td>開放</td><td>開放</td><td>休館</td><td>開放</td></tr>
+      </table>
+      <div style="margin-top:12px">
+        <div class="q-row"><span class="q-num">(1)</span><span class="q-content">一週共開放幾個時段？<span class="blank">　　</span>個時段。</span></div>
+        <div class="q-row"><span class="q-num">(2)</span><span class="q-content">哪天開放最多時段？是<span class="blank">　　　　</span>，共<span class="blank">　　</span>個時段。</span></div>
+        <div class="q-row"><span class="q-num">(3)</span><span class="q-content">週三上午<span class="blank">　　</span>（開放／休館），下午<span class="blank">　　</span>（開放／休館）。</span></div>
+        <div class="q-row"><span class="q-num">(4)</span><span class="q-content">哪天全天都沒有休館？<span class="blank">　　　　</span>。</span></div>
+        <div class="q-row"><span class="q-num">(5)</span><span class="q-content">週末（六、日）圖書館是否開放？<span class="blank">　　　　　　</span>。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">五</div>
+      <div class="section-title">先用直式計算，再驗算</div>
+      <div class="section-points">共 6 分</div>
+    </div>
+    <div class="section-body">
+      <div class="q-row"><span class="q-num"></span><span class="q-content">756 ÷ 9 ＝ （<span class="blank">　　</span>）</span></div>
+      <div class="work-space" style="min-height:80px">直式計算空間：</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num green">六</div>
+      <div class="section-title">應用題（把做法用算式記下來）</div>
+      <div class="section-points">每題 11 分，共 33 分</div>
+    </div>
+    <div class="section-body">
+      <div class="word-problem">
+        (1) 一塊西瓜重 3公斤 205公克，一顆鳳梨重 2公斤 840公克，兩者合起來共重幾公斤幾公克？
+        <div class="work-space">算式：</div>
+        <div class="ans-line">答：共重 <span class="blank">　　</span> 公斤 <span class="blank">　　</span> 公克。</div>
+      </div>
+      <div class="word-problem">
+        (2) 7公斤－3公斤490公克＝？
+        <div class="work-space">算式：</div>
+        <div class="ans-line">答：<span class="blank">　　</span>公斤<span class="blank">　　</span>公克。</div>
+      </div>
+      <div class="word-problem">
+        (3) 有一袋麵粉重 15公斤500公克，用掉 6公斤780公克後，剩下幾公斤幾公克的麵粉？
+        <div class="work-space">算式：</div>
+        <div class="ans-line">答：還剩 <span class="blank">　　</span> 公斤 <span class="blank">　　</span> 公克。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 試卷 4 挑戰 ===== -->
+<div class="exam-paper" id="exam-4">
+  <div class="exam-header-card">
+    <div>
+      <div class="exam-title">第 4 份試卷（挑戰）</div>
+      <div class="exam-meta">範圍：第6～10單元 ／ 班級：________ 姓名：________</div>
+    </div>
+    <div class="exam-info-right">
+      <div class="score-label">總分</div>
+      <div class="score-val">100 分</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">一</div>
+      <div class="section-title">填空題</div>
+      <div class="section-points">每題 2 分，共 20 分</div>
+    </div>
+    <div class="section-body">
+      <div class="q-row"><span class="q-num">(1)</span><span class="q-content">3080公克＝<span class="blank">　　</span>公斤<span class="blank">　　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(2)</span><span class="q-content">6公斤3公克＝<span class="blank">　　　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(3)</span><span class="q-content">9408公克＝<span class="blank">　　</span>公斤<span class="blank">　　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(4)</span><span class="q-content">1.4公分＝<span class="blank">　　</span>毫米（1公分＝10毫米）</span></div>
+      <div class="q-row"><span class="q-num">(5)</span><span class="q-content">3個 <span class="fraction"><span class="num">1</span><span class="den">9</span></span> 和4個 <span class="fraction"><span class="num">1</span><span class="den">9</span></span> 合起來是（<span class="blank">　　</span>）個 <span class="fraction"><span class="num">1</span><span class="den">9</span></span>，是（<span class="blank">　　　</span>）。</span></div>
+      <div class="q-row"><span class="q-num">(6)</span><span class="q-content"><span class="fraction"><span class="num">6</span><span class="den">10</span></span> 是（<span class="blank">　　</span>）個 <span class="fraction"><span class="num">1</span><span class="den">10</span></span>，也就是（<span class="blank">　　</span>）個0.1。</span></div>
+      <div class="q-row"><span class="q-num">(7)</span><span class="q-content">4個1和13個0.1合起來是（<span class="blank">　　　</span>）。</span></div>
+      <div class="q-row"><span class="q-num">(8)</span><span class="q-content">16×6＝96，所以 96÷6＝（<span class="blank">　　</span>），（<span class="blank">　　</span>）×16＝96。</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num green">二</div>
+      <div class="section-title">在□中填入 ＞、＜ 或 ＝</div>
+      <div class="section-points">每題 2 分，共 8 分</div>
+    </div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="q-row"><span class="q-num">(1)</span><span class="q-content">11.6 <span class="blank-box"></span> 10.9</span></div>
+        <div class="q-row"><span class="q-num">(2)</span><span class="q-content">1.0 <span class="blank-box"></span> 1</span></div>
+        <div class="q-row"><span class="q-num">(3)</span><span class="q-content">0.3 <span class="blank-box"></span> <span class="fraction"><span class="num">3</span><span class="den">10</span></span></span></div>
+        <div class="q-row"><span class="q-num">(4)</span><span class="q-content"><span class="fraction"><span class="num">6</span><span class="den">10</span></span> <span class="blank-box"></span> 0.8</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">三</div>
+      <div class="section-title">算算看</div>
+      <div class="section-points">每題 3 分，共 21 分</div>
+    </div>
+    <div class="section-body">
+      <div class="calc-grid">
+        <div class="calc-item">(1) 7公斤440公克＋430公克＝<div class="ans-space"></div></div>
+        <div class="calc-item">(2) 4245公克＋3755公克＝<span class="blank">　　</span>公斤<div class="ans-space"></div></div>
+        <div class="calc-item">(3) 5kg340g＋3kg480g＝<div class="ans-space"></div></div>
+        <div class="calc-item">(4) 11kg590g－6kg245g＝<div class="ans-space"></div></div>
+        <div class="calc-item">(5) <span class="fraction"><span class="num">3</span><span class="den">8</span></span>＋<span class="fraction"><span class="num">4</span><span class="den">8</span></span>＝<div class="ans-space"></div></div>
+        <div class="calc-item">(6) 1－<span class="fraction"><span class="num">5</span><span class="den">12</span></span>＝<div class="ans-space"></div></div>
+        <div class="calc-item">(7) 8.1－4.2＝<div class="ans-space"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num green">四</div>
+      <div class="section-title">下面是雅英的功課表，看表回答問題</div>
+      <div class="section-points">每題 2 分，共 26 分</div>
+    </div>
+    <div class="section-body">
+      <table class="data-table" style="font-size:13px">
+        <tr><th>節次</th><th>週一</th><th>週二</th><th>週三</th><th>週四</th><th>週五</th></tr>
+        <tr><td>8:10-8:55</td><td>晨讀</td><td>數學</td><td>班級活動</td><td>語文</td><td>體育</td></tr>
+        <tr><td>8:55-9:40</td><td>數學</td><td>語文</td><td>音樂</td><td>社會</td><td>數學</td></tr>
+        <tr><td>9:50-10:35</td><td>語文</td><td>自然科學</td><td>體育</td><td>藝術</td><td>語文</td></tr>
+        <tr><td>10:40-11:25</td><td>社會</td><td>健康</td><td>語文</td><td>數學</td><td>自然科學</td></tr>
+        <tr><td>11:25-12:10</td><td>品德</td><td>藝術</td><td>數學</td><td>音樂</td><td>社會</td></tr>
+      </table>
+      <div style="margin-top:12px">
+        <div class="q-row"><span class="q-num">(1)</span><span class="q-content">星期一一共上幾節課？<span class="blank">　　</span>節，第6節是什麼課？<span class="blank">　　　　　</span>。</span></div>
+        <div class="q-row"><span class="q-num">(2)</span><span class="q-content">星期四的數學課從（<span class="blank">　　</span>）時（<span class="blank">　　</span>）分開始上課。</span></div>
+        <div class="q-row"><span class="q-num">(3)</span><span class="q-content">1節課是幾分鐘？<span class="blank">　　</span>分鐘。</span></div>
+        <div class="q-row"><span class="q-num">(4)</span><span class="q-content">一週的數學課比語文課少幾節？<span class="blank">　　</span>節。</span></div>
+        <div class="q-row"><span class="q-num">(5)</span><span class="q-content">哪天有體育課？星期（<span class="blank">　　</span>）和星期（<span class="blank">　　</span>）。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">五</div>
+      <div class="section-title">應用題</div>
+      <div class="section-points">每題 5 分，共 25 分</div>
+    </div>
+    <div class="section-body">
+      <div class="word-problem">
+        (1) 某數除以4會等於231，那麼某數是多少？
+        <div class="work-space">算式：</div>
+        <div class="ans-line">答：某數是 <span class="blank">　　　　</span>。</div>
+      </div>
+      <div class="word-problem">
+        (2) 1金瓜糖有12顆，哥哥吃了 <span class="fraction"><span class="num">5</span><span class="den">12</span></span> 盒，弟弟吃了2顆，兩人共吃了幾顆金瓜糖？
+        <div class="work-space">算式：</div>
+        <div class="ans-line">答：共吃了 <span class="blank">　　　　</span> 顆。</div>
+      </div>
+      <div class="word-problem">
+        (3) 一疊報紙重 3公斤205公克，一疊雜誌重 5公斤420公克，這兩疊合起來共重幾公斤幾公克？
+        <div class="work-space">算式：</div>
+        <div class="ans-line">答：共重 <span class="blank">　　</span> 公斤 <span class="blank">　　</span> 公克。</div>
+      </div>
+      <div class="word-problem">
+        (4) 一桶油有 8.1公升，用掉一些後，剩下 4.2公升，用掉了幾公升的油？
+        <div class="work-space">算式：</div>
+        <div class="ans-line">答：用掉了 <span class="blank">　　　　</span> 公升。</div>
+      </div>
+      <div class="word-problem">
+        (5) 買一塊吐司，吃掉 <span class="fraction"><span class="num">3</span><span class="den">10</span></span> 條後，剩下幾條？（1條＝ <span class="fraction"><span class="num">10</span><span class="den">10</span></span> 條）
+        <div class="work-space">算式：</div>
+        <div class="ans-line">答：剩下 <span class="blank">　　　　</span> 條。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 試卷 5 挑戰 ===== -->
+<div class="exam-paper" id="exam-5">
+  <div class="exam-header-card">
+    <div>
+      <div class="exam-title">第 5 份試卷（挑戰）</div>
+      <div class="exam-meta">範圍：第6～10單元 ／ 班級：________ 姓名：________</div>
+    </div>
+    <div class="exam-info-right">
+      <div class="score-label">總分</div>
+      <div class="score-val">100 分</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">一</div>
+      <div class="section-title">填空題</div>
+      <div class="section-points">每題 2 分，共 16 分</div>
+    </div>
+    <div class="section-body">
+      <div class="q-row"><span class="q-num">(1)</span><span class="q-content">8公斤50公克＝<span class="blank">　　　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(2)</span><span class="q-content">7350公克＝<span class="blank">　　</span>公斤<span class="blank">　　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(3)</span><span class="q-content">2.5中，個位是<span class="blank">　</span>，十分位是<span class="blank">　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(4)</span><span class="q-content"><span class="fraction"><span class="num">15</span><span class="den">15</span></span>＝<span class="blank">　　</span></span></div>
+      <div class="q-row"><span class="q-num">(5)</span><span class="q-content">6個 <span class="fraction"><span class="num">1</span><span class="den">7</span></span> 是<span class="blank">　　　</span>，<span class="fraction"><span class="num">6</span><span class="den">7</span></span> 加 <span class="fraction"><span class="num">1</span><span class="den">7</span></span> 等於<span class="blank">　　　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(6)</span><span class="q-content">378÷9＝<span class="blank">　　</span>，驗算：<span class="blank">　　</span>×9＝<span class="blank">　　　</span>。</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num green">二</div>
+      <div class="section-title">比大小（填 ＞、＜ 或 ＝）</div>
+      <div class="section-points">每題 2 分，共 8 分</div>
+    </div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="q-row"><span class="q-num">(1)</span><span class="q-content">4.9 <span class="blank-box"></span> 4.0</span></div>
+        <div class="q-row"><span class="q-num">(2)</span><span class="q-content">0.6 <span class="blank-box"></span> <span class="fraction"><span class="num">6</span><span class="den">10</span></span></span></div>
+        <div class="q-row"><span class="q-num">(3)</span><span class="q-content"><span class="fraction"><span class="num">8</span><span class="den">11</span></span> <span class="blank-box"></span> <span class="fraction"><span class="num">6</span><span class="den">11</span></span></span></div>
+        <div class="q-row"><span class="q-num">(4)</span><span class="q-content">5公斤 <span class="blank-box"></span> 4990公克</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">三</div>
+      <div class="section-title">計算題</div>
+      <div class="section-points">每題 3 分，共 21 分</div>
+    </div>
+    <div class="section-body">
+      <div class="calc-grid">
+        <div class="calc-item">(1) <span class="fraction"><span class="num">3</span><span class="den">8</span></span>＋<span class="fraction"><span class="num">4</span><span class="den">8</span></span>＝<div class="ans-space"></div></div>
+        <div class="calc-item">(2) 1－<span class="fraction"><span class="num">5</span><span class="den">12</span></span>＝<div class="ans-space"></div></div>
+        <div class="calc-item">(3) 4.4＋8.3＝<div class="ans-space"></div></div>
+        <div class="calc-item">(4) 9.6－5.7＝<div class="ans-space"></div></div>
+        <div class="calc-item">(5) 903÷3＝<div class="ans-space"></div></div>
+        <div class="calc-item">(6) 412÷9＝<div class="ans-space"></div></div>
+        <div class="calc-item">(7) 7公斤－3公斤820公克＝<div class="ans-space"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num green">四</div>
+      <div class="section-title">下面是某年某地1月至12月平均氣溫表，看表回答問題</div>
+      <div class="section-points">每題 2 分，共 10 分</div>
+    </div>
+    <div class="section-body">
+      <table class="data-table" style="font-size:13px">
+        <tr><th>月份</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+        <tr><td>氣溫(°C)</td><td>18</td><td>15</td><td>20</td><td>22</td><td>27</td><td>30</td></tr>
+        <tr><th>月份</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
+        <tr><td>氣溫(°C)</td><td>31</td><td>33</td><td>32</td><td>28</td><td>23</td></tr>
+      </table>
+      <div style="margin-top:12px">
+        <div class="q-row"><span class="q-num">(1)</span><span class="q-content">哪個月平均氣溫最低？是（<span class="blank">　　</span>）月，是（<span class="blank">　　</span>）°C。</span></div>
+        <div class="q-row"><span class="q-num">(2)</span><span class="q-content">哪個月平均氣溫最高？是（<span class="blank">　　</span>）月，是（<span class="blank">　　</span>）°C。</span></div>
+        <div class="q-row"><span class="q-row"><span class="q-num">(3)</span><span class="q-content">最高氣溫和最低氣溫相差幾度？<span class="blank">　　</span>°C。</span></div>
+        <div class="q-row"><span class="q-num">(4)</span><span class="q-content">氣溫超過30°C的月份有哪幾個月？<span class="blank">　　　　　　　　</span>。</span></div>
+        <div class="q-row"><span class="q-num">(5)</span><span class="q-content">5月和11月的氣溫合起來是幾度？<span class="blank">　　</span>°C。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">五</div>
+      <div class="section-title">先用直式計算，再驗算</div>
+      <div class="section-points">共 6 分</div>
+    </div>
+    <div class="section-body">
+      <div class="q-row"><span class="q-content">807 ÷ 9 ＝ （<span class="blank">　　</span>）…（<span class="blank">　　</span>）</span></div>
+      <div class="work-space" style="min-height:80px">直式計算空間：</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num green">六</div>
+      <div class="section-title">應用題</div>
+      <div class="section-points">每題 5 分，共 20 分</div>
+    </div>
+    <div class="section-body">
+      <div class="word-problem">
+        (1) 1捲炸雞有 8塊，買8捲剛好是760元，每捲多少錢？
+        <div class="work-space">算式：</div>
+        <div class="ans-line">答：每捲 <span class="blank">　　　　</span> 元。</div>
+      </div>
+      <div class="word-problem">
+        (2) 把一堆百香果平分給7人，每人分得18個，這堆百香果原有幾個？
+        <div class="work-space">算式：</div>
+        <div class="ans-line">答：原有 <span class="blank">　　　　</span> 個。</div>
+      </div>
+      <div class="word-problem">
+        (3) 7個 <span class="fraction"><span class="num">1</span><span class="den">11</span></span> 比4個 <span class="fraction"><span class="num">1</span><span class="den">11</span></span> 多幾個 <span class="fraction"><span class="num">1</span><span class="den">11</span></span>？多幾個 <span class="fraction"><span class="num">1</span><span class="den">11</span></span> 是多少？
+        <div class="work-space">算式：</div>
+        <div class="ans-line">答：多（<span class="blank">　　</span>）個，是（<span class="blank">　　　</span>）。</div>
+      </div>
+      <div class="word-problem">
+        (4) 1條吐司＝ <span class="fraction"><span class="num">10</span><span class="den">10</span></span> 條，媽媽買了1條吐司，吃掉 <span class="fraction"><span class="num">3</span><span class="den">10</span></span> 條，剩下幾條？
+        <div class="work-space">算式：</div>
+        <div class="ans-line">答：剩下 <span class="blank">　　　　</span> 條。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 試卷 6-10 用簡化版結構（不然太長），但題目完整 -->
+<!-- ===== 試卷 6 挑戰 ===== -->
+<div class="exam-paper" id="exam-6">
+  <div class="exam-header-card">
+    <div><div class="exam-title">第 6 份試卷（挑戰）</div><div class="exam-meta">範圍：第6～10單元 ／ 班級：________ 姓名：________</div></div>
+    <div class="exam-info-right"><div class="score-label">總分</div><div class="score-val">100 分</div></div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num">一</div><div class="section-title">填空題</div><div class="section-points">每題 2 分，共 20 分</div></div>
+    <div class="section-body">
+      <div class="q-row"><span class="q-num">(1)</span><span class="q-content">5公斤008公克＝<span class="blank">　　　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(2)</span><span class="q-content">11500公克＝<span class="blank">　　</span>公斤<span class="blank">　　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(3)</span><span class="q-content">3.8的十分位數字是<span class="blank">　</span>，個位數字是<span class="blank">　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(4)</span><span class="q-content">12個 <span class="fraction"><span class="num">1</span><span class="den">13</span></span> 是<span class="blank">　　　　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(5)</span><span class="q-content">432÷8＝<span class="blank">　　</span>，驗算：<span class="blank">　　</span>×8＝<span class="blank">　　　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(6)</span><span class="q-content">7個 <span class="fraction"><span class="num">1</span><span class="den">9</span></span> 和2個 <span class="fraction"><span class="num">1</span><span class="den">9</span></span> 合起來是<span class="blank">　　　</span>個 <span class="fraction"><span class="num">1</span><span class="den">9</span></span>，是<span class="blank">　　　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(7)</span><span class="q-content">0.5＝<span class="blank">　</span>個0.1＝ <span class="fraction"><span class="num">　</span><span class="den">10</span></span></span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num green">二</div><div class="section-title">比大小</div><div class="section-points">每題 2 分，共 8 分</div></div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="q-row"><span class="q-num">(1)</span><span class="q-content">9.9 <span class="blank-box"></span> 10.0</span></div>
+        <div class="q-row"><span class="q-num">(2)</span><span class="q-content"><span class="fraction"><span class="num">4</span><span class="den">10</span></span> <span class="blank-box"></span> 0.4</span></div>
+        <div class="q-row"><span class="q-num">(3)</span><span class="q-content"><span class="fraction"><span class="num">7</span><span class="den">9</span></span> <span class="blank-box"></span> <span class="fraction"><span class="num">5</span><span class="den">9</span></span></span></div>
+        <div class="q-row"><span class="q-num">(4)</span><span class="q-content">2公斤50公克 <span class="blank-box"></span> 2500公克</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num">三</div><div class="section-title">計算題</div><div class="section-points">每題 3 分，共 21 分</div></div>
+    <div class="section-body">
+      <div class="calc-grid">
+        <div class="calc-item">(1) <span class="fraction"><span class="num">5</span><span class="den">11</span></span>＋<span class="fraction"><span class="num">4</span><span class="den">11</span></span>＝<div class="ans-space"></div></div>
+        <div class="calc-item">(2) 1－<span class="fraction"><span class="num">4</span><span class="den">9</span></span>＝<div class="ans-space"></div></div>
+        <div class="calc-item">(3) 6.5＋3.7＝<div class="ans-space"></div></div>
+        <div class="calc-item">(4) 12.0－8.6＝<div class="ans-space"></div></div>
+        <div class="calc-item">(5) 504÷6＝<div class="ans-space"></div></div>
+        <div class="calc-item">(6) 369÷4＝<div class="ans-space"></div></div>
+        <div class="calc-item">(7) 6kg350g＋4kg780g＝<div class="ans-space"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num green">四</div><div class="section-title">下面是某超市一週各類商品銷售數量表，看表回答問題</div><div class="section-points">每題 3 分，共 15 分</div></div>
+    <div class="section-body">
+      <table class="data-table" style="font-size:13px">
+        <tr><th>商品</th><th>週一</th><th>週二</th><th>週三</th><th>週四</th><th>週五</th><th>合計</th></tr>
+        <tr><td>飲料（瓶）</td><td>45</td><td>38</td><td>52</td><td>41</td><td>60</td><td>236</td></tr>
+        <tr><td>零食（包）</td><td>30</td><td>25</td><td>43</td><td>28</td><td>55</td><td>181</td></tr>
+        <tr><td>文具（件）</td><td>12</td><td>18</td><td>9</td><td>22</td><td>15</td><td>76</td></tr>
+      </table>
+      <div style="margin-top:12px">
+        <div class="q-row"><span class="q-num">(1)</span><span class="q-content">哪天飲料賣最多？是（<span class="blank">　　</span>），賣了（<span class="blank">　　</span>）瓶。</span></div>
+        <div class="q-row"><span class="q-num">(2)</span><span class="q-content">一週飲料比零食多賣幾件？<span class="blank">　　</span>件。</span></div>
+        <div class="q-row"><span class="q-num">(3)</span><span class="q-content">週三三種商品合計賣幾件？<span class="blank">　　　</span>件。</span></div>
+        <div class="q-row"><span class="q-num">(4)</span><span class="q-content">文具一週共賣幾件？<span class="blank">　　</span>件。</span></div>
+        <div class="q-row"><span class="q-num">(5)</span><span class="q-content">週五飲料和零食合計賣幾件？<span class="blank">　　　</span>件。</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num">五</div><div class="section-title">應用題</div><div class="section-points">每題 9 分，共 36 分</div></div>
+    <div class="section-body">
+      <div class="word-problem">(1) 一箱橘子重 4公斤350公克，一箱蘋果重 3公斤780公克，兩箱合起來共重幾公斤幾公克？<div class="work-space">算式：</div><div class="ans-line">答：共重 <span class="blank">　　</span> 公斤 <span class="blank">　　</span> 公克。</div></div>
+      <div class="word-problem">(2) 1打汽水有12罐，<span class="fraction"><span class="num">7</span><span class="den">12</span></span> 打是幾罐汽水？<div class="work-space">算式：</div><div class="ans-line">答：<span class="blank">　　　</span>罐。</div></div>
+      <div class="word-problem">(3) 小蘭有一條緞帶長 <span class="fraction"><span class="num">10</span><span class="den">12</span></span> 公尺，用了 <span class="fraction"><span class="num">3</span><span class="den">12</span></span> 公尺，剩幾公尺？<div class="work-space">算式：</div><div class="ans-line">答：剩下 <span class="blank">　　　　</span> 公尺。</div></div>
+      <div class="word-problem">(4) 某數乘以6等於522，某數是多少？<div class="work-space">算式：</div><div class="ans-line">答：某數是 <span class="blank">　　　　</span>。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 試卷 7 挑戰 ===== -->
+<div class="exam-paper" id="exam-7">
+  <div class="exam-header-card">
+    <div><div class="exam-title">第 7 份試卷（挑戰）</div><div class="exam-meta">範圍：第6～10單元 ／ 班級：________ 姓名：________</div></div>
+    <div class="exam-info-right"><div class="score-label">總分</div><div class="score-val">100 分</div></div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num">一</div><div class="section-title">填空題</div><div class="section-points">每題 2 分，共 18 分</div></div>
+    <div class="section-body">
+      <div class="q-row"><span class="q-num">(1)</span><span class="q-content">4公斤060公克＝<span class="blank">　　　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(2)</span><span class="q-content">9075公克＝<span class="blank">　　</span>公斤<span class="blank">　　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(3)</span><span class="q-content">3個1和7個0.1合起來是<span class="blank">　　　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(4)</span><span class="q-content"><span class="fraction"><span class="num">13</span><span class="den">13</span></span>＝<span class="blank">　　</span>，<span class="fraction"><span class="num">0</span><span class="den">8</span></span>＝<span class="blank">　　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(5)</span><span class="q-content">288÷6＝<span class="blank">　　</span>，所以 <span class="blank">　　</span>×6＝288。</span></div>
+      <div class="q-row"><span class="q-num">(6)</span><span class="q-content"><span class="fraction"><span class="num">5</span><span class="den">8</span></span>＋<span class="fraction"><span class="num">3</span><span class="den">8</span></span>＝<span class="blank">　　</span>，<span class="fraction"><span class="num">9</span><span class="den">10</span></span>－<span class="fraction"><span class="num">6</span><span class="den">10</span></span>＝<span class="blank">　　　</span>。</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num green">二</div><div class="section-title">比大小</div><div class="section-points">每題 2 分，共 8 分</div></div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="q-row"><span class="q-num">(1)</span><span class="q-content">8.0 <span class="blank-box"></span> 7.9</span></div>
+        <div class="q-row"><span class="q-num">(2)</span><span class="q-content"><span class="fraction"><span class="num">3</span><span class="den">10</span></span> <span class="blank-box"></span> 0.30</span></div>
+        <div class="q-row"><span class="q-num">(3)</span><span class="q-content"><span class="fraction"><span class="num">10</span><span class="den">12</span></span> <span class="blank-box"></span> <span class="fraction"><span class="num">11</span><span class="den">12</span></span></span></div>
+        <div class="q-row"><span class="q-num">(4)</span><span class="q-content">3公斤 <span class="blank-box"></span> 3001公克</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num">三</div><div class="section-title">計算題</div><div class="section-points">每題 3 分，共 21 分</div></div>
+    <div class="section-body">
+      <div class="calc-grid">
+        <div class="calc-item">(1) <span class="fraction"><span class="num">6</span><span class="den">13</span></span>＋<span class="fraction"><span class="num">5</span><span class="den">13</span></span>＝<div class="ans-space"></div></div>
+        <div class="calc-item">(2) 1－<span class="fraction"><span class="num">3</span><span class="den">7</span></span>＝<div class="ans-space"></div></div>
+        <div class="calc-item">(3) 7.3＋5.9＝<div class="ans-space"></div></div>
+        <div class="calc-item">(4) 11.2－6.8＝<div class="ans-space"></div></div>
+        <div class="calc-item">(5) 756÷7＝<div class="ans-space"></div></div>
+        <div class="calc-item">(6) 500÷8＝<div class="ans-space"></div></div>
+        <div class="calc-item">(7) 8kg200g－3kg650g＝<div class="ans-space"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num green">四</div><div class="section-title">下面是台灣鐵路某幾站間的全票票價表（元），看表回答問題</div><div class="section-points">每題 2 分，共 12 分</div></div>
+    <div class="section-body">
+      <table class="data-table" style="font-size:12px">
+        <tr><th></th><th>高雄</th><th>台南</th><th>嘉義</th><th>台中</th><th>台北</th></tr>
+        <tr><td>高雄</td><td>0</td><td>71</td><td>103</td><td>203</td><td>453</td></tr>
+        <tr><td>台南</td><td>71</td><td>0</td><td>52</td><td>186</td><td>437</td></tr>
+        <tr><td>嘉義</td><td>103</td><td>52</td><td>0</td><td>136</td><td>394</td></tr>
+        <tr><td>台中</td><td>203</td><td>186</td><td>136</td><td>0</td><td>278</td></tr>
+        <tr><td>台北</td><td>453</td><td>437</td><td>394</td><td>278</td><td>0</td></tr>
+      </table>
+      <div style="margin-top:12px">
+        <div class="q-row"><span class="q-num">(1)</span><span class="q-content">高雄到台南的票價是（<span class="blank">　　</span>）元。</span></div>
+        <div class="q-row"><span class="q-num">(2)</span><span class="q-content">嘉義到台中的票價是（<span class="blank">　　　</span>）元。</span></div>
+        <div class="q-row"><span class="q-num">(3)</span><span class="q-content">從台中到台北的票價是（<span class="blank">　　　</span>）元。</span></div>
+        <div class="q-row"><span class="q-num">(4)</span><span class="q-content">271元的票價是從（<span class="blank">　　</span>）站到（<span class="blank">　　</span>）站。</span></div>
+        <div class="q-row"><span class="q-num">(5)</span><span class="q-content">先從高雄到嘉義，再從嘉義到台北，比從高雄直接到台北多幾元？<span class="blank">　　</span>元。</span></div>
+        <div class="q-row"><span class="q-num">(6)</span><span class="q-content">台南到台中和台中到台北的票價合計是（<span class="blank">　　　</span>）元。</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num">五</div><div class="section-title">先用直式，再驗算</div><div class="section-points">共 6 分</div></div>
+    <div class="section-body">
+      <div class="q-row"><span class="q-content">648÷8＝（<span class="blank">　　</span>）</span></div>
+      <div class="work-space" style="min-height:80px">直式計算空間：</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num green">六</div><div class="section-title">應用題</div><div class="section-points">每題 5 分，共 35 分</div></div>
+    <div class="section-body">
+      <div class="word-problem">(1) 有一條繩子長 <span class="fraction"><span class="num">11</span><span class="den">12</span></span> 公尺，剪去了 <span class="fraction"><span class="num">4</span><span class="den">12</span></span> 公尺，還剩幾公尺？<div class="work-space">算式：</div><div class="ans-line">答：剩下 <span class="blank">　　　　</span> 公尺。</div></div>
+      <div class="word-problem">(2) 媽媽買了 9公斤600公克的白米，吃掉了 5公斤850公克，還剩幾公斤幾公克？<div class="work-space">算式：</div><div class="ans-line">答：還剩 <span class="blank">　　</span> 公斤 <span class="blank">　　</span> 公克。</div></div>
+      <div class="word-problem">(3) 小英每天喝 0.3公升的牛奶，喝了7天，共喝了幾公升？<div class="work-space">算式：</div><div class="ans-line">答：共喝了 <span class="blank">　　　</span> 公升。</div></div>
+      <div class="word-problem">(4) 一盒糖有9顆，買了63盒，共幾顆糖？<div class="work-space">算式：</div><div class="ans-line">答：共 <span class="blank">　　　</span> 顆。</div></div>
+      <div class="word-problem">(5) 小明有 <span class="fraction"><span class="num">5</span><span class="den">9</span></span> 公尺的彩帶，小花有 <span class="fraction"><span class="num">2</span><span class="den">9</span></span> 公尺，兩人合起來有幾公尺？比1公尺多還是少？<div class="work-space">算式：</div><div class="ans-line">答：合起來 <span class="blank">　　　</span> 公尺，比1公尺（<span class="blank">　　</span>）。</div></div>
+      <div class="word-problem">(6) 一條香腸 5.8元，買了6條，共幾元？（提示：用估算或乘法）<div class="work-space">算式：</div><div class="ans-line">答：共 <span class="blank">　　　</span> 元。</div></div>
+      <div class="word-problem">(7) 960顆糖平分給8班，每班再平分給4組，每組幾顆？<div class="work-space">算式：</div><div class="ans-line">答：每組 <span class="blank">　　　</span> 顆。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 試卷 8 挑戰 ===== -->
+<div class="exam-paper" id="exam-8">
+  <div class="exam-header-card">
+    <div><div class="exam-title">第 8 份試卷（挑戰）</div><div class="exam-meta">範圍：第6～10單元 ／ 班級：________ 姓名：________</div></div>
+    <div class="exam-info-right"><div class="score-label">總分</div><div class="score-val">100 分</div></div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num">一</div><div class="section-title">填空題</div><div class="section-points">每題 2 分，共 20 分</div></div>
+    <div class="section-body">
+      <div class="q-row"><span class="q-num">(1)</span><span class="q-content">7公斤009公克＝<span class="blank">　　　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(2)</span><span class="q-content">8520公克＝<span class="blank">　　</span>公斤<span class="blank">　　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(3)</span><span class="q-content">5個1和12個0.1合起來是<span class="blank">　　　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(4)</span><span class="q-content"><span class="fraction"><span class="num">11</span><span class="den">11</span></span>＝<span class="blank">　　</span>，0.7＝<span class="fraction"><span class="num">　</span><span class="den">10</span></span>＝<span class="blank">　</span>個0.1。</span></div>
+      <div class="q-row"><span class="q-num">(5)</span><span class="q-content">540÷9＝<span class="blank">　　</span>，所以9×<span class="blank">　　</span>＝540。</span></div>
+      <div class="q-row"><span class="q-num">(6)</span><span class="q-content">8個 <span class="fraction"><span class="num">1</span><span class="den">11</span></span> 加 3個 <span class="fraction"><span class="num">1</span><span class="den">11</span></span> 是<span class="blank">　　　</span>個 <span class="fraction"><span class="num">1</span><span class="den">11</span></span>，是<span class="blank">　　　</span>。</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num green">二</div><div class="section-title">比大小</div><div class="section-points">每題 2 分，共 8 分</div></div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="q-row"><span class="q-num">(1)</span><span class="q-content">5.0 <span class="blank-box"></span> 4.9</span></div>
+        <div class="q-row"><span class="q-num">(2)</span><span class="q-content">0.8 <span class="blank-box"></span> <span class="fraction"><span class="num">8</span><span class="den">10</span></span></span></div>
+        <div class="q-row"><span class="q-num">(3)</span><span class="q-content"><span class="fraction"><span class="num">9</span><span class="den">12</span></span> <span class="blank-box"></span> <span class="fraction"><span class="num">11</span><span class="den">12</span></span></span></div>
+        <div class="q-row"><span class="q-num">(4)</span><span class="q-content">4公斤100公克 <span class="blank-box"></span> 4010公克</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num">三</div><div class="section-title">計算題</div><div class="section-points">每題 3 分，共 21 分</div></div>
+    <div class="section-body">
+      <div class="calc-grid">
+        <div class="calc-item">(1) <span class="fraction"><span class="num">7</span><span class="den">11</span></span>＋<span class="fraction"><span class="num">4</span><span class="den">11</span></span>＝<div class="ans-space"></div></div>
+        <div class="calc-item">(2) 1－<span class="fraction"><span class="num">6</span><span class="den">13</span></span>＝<div class="ans-space"></div></div>
+        <div class="calc-item">(3) 8.6＋4.7＝<div class="ans-space"></div></div>
+        <div class="calc-item">(4) 15.3－9.8＝<div class="ans-space"></div></div>
+        <div class="calc-item">(5) 864÷8＝<div class="ans-space"></div></div>
+        <div class="calc-item">(6) 701÷7＝<div class="ans-space"></div></div>
+        <div class="calc-item">(7) 12kg050g－7kg380g＝<div class="ans-space"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num green">四</div><div class="section-title">下面是小寶一週的學習時間記錄表（分鐘），看表回答問題</div><div class="section-points">每題 3 分，共 15 分</div></div>
+    <div class="section-body">
+      <table class="data-table" style="font-size:13px">
+        <tr><th>科目</th><th>週一</th><th>週二</th><th>週三</th><th>週四</th><th>週五</th><th>合計</th></tr>
+        <tr><td>數學</td><td>30</td><td>45</td><td>20</td><td>40</td><td>35</td><td>170</td></tr>
+        <tr><td>國語</td><td>40</td><td>30</td><td>50</td><td>25</td><td>45</td><td>190</td></tr>
+        <tr><td>英語</td><td>20</td><td>15</td><td>25</td><td>30</td><td>10</td><td>100</td></tr>
+      </table>
+      <div style="margin-top:12px">
+        <div class="q-row"><span class="q-num">(1)</span><span class="q-content">一週中讀書時間最長的科目是（<span class="blank">　　</span>），共（<span class="blank">　　</span>）分鐘。</span></div>
+        <div class="q-row"><span class="q-num">(2)</span><span class="q-content">週三三科合計讀幾分鐘？<span class="blank">　　</span>分鐘。</span></div>
+        <div class="q-row"><span class="q-num">(3)</span><span class="q-content">數學比英語一週多讀幾分鐘？<span class="blank">　　</span>分鐘。</span></div>
+        <div class="q-row"><span class="q-num">(4)</span><span class="q-content">哪天數學讀最久？是（<span class="blank">　　</span>），讀了（<span class="blank">　　</span>）分鐘。</span></div>
+        <div class="q-row"><span class="q-num">(5)</span><span class="q-content">三科一週合計讀書時間是（<span class="blank">　　　</span>）分鐘。</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num">五</div><div class="section-title">先直式計算，再驗算</div><div class="section-points">共 6 分</div></div>
+    <div class="section-body">
+      <div class="q-row"><span class="q-content">923÷6＝（<span class="blank">　　</span>）…（<span class="blank">　　</span>）</span></div>
+      <div class="work-space" style="min-height:80px">直式計算空間：</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num green">六</div><div class="section-title">應用題</div><div class="section-points">每題 6 分，共 30 分</div></div>
+    <div class="section-body">
+      <div class="word-problem">(1) 1盒雞蛋有12顆，哥哥吃了 <span class="fraction"><span class="num">5</span><span class="den">12</span></span> 盒，弟弟吃了2顆，兩人共吃了幾顆？<div class="work-space">算式：</div><div class="ans-line">答：共吃了 <span class="blank">　　</span> 顆。</div></div>
+      <div class="word-problem">(2) 爸爸體重80.5公斤，媽媽體重54.8公斤，兩人相差幾公斤？<div class="work-space">算式：</div><div class="ans-line">答：相差 <span class="blank">　　　</span> 公斤。</div></div>
+      <div class="word-problem">(3) 小明每天走路 1.2公里，一週（7天）共走幾公里？<div class="work-space">算式：</div><div class="ans-line">答：共走 <span class="blank">　　　</span> 公里。</div></div>
+      <div class="word-problem">(4) 672顆糖果，平分給7個人，每人再平均分到3個袋子，每袋幾顆？<div class="work-space">算式：</div><div class="ans-line">答：每袋 <span class="blank">　　</span> 顆。</div></div>
+      <div class="word-problem">(5) 一根竹竿長 <span class="fraction"><span class="num">9</span><span class="den">10</span></span> 公尺，鋸去 <span class="fraction"><span class="num">4</span><span class="den">10</span></span> 公尺後，還剩幾公尺？剩下的比 <span class="fraction"><span class="num">1</span><span class="den">2</span></span> 公尺多還是少？<div class="work-space">算式：</div><div class="ans-line">答：剩 <span class="blank">　　　</span> 公尺，比 <span class="fraction"><span class="num">1</span><span class="den">2</span></span> 公尺（<span class="blank">　　</span>）。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 試卷 9 挑戰 ===== -->
+<div class="exam-paper" id="exam-9">
+  <div class="exam-header-card">
+    <div><div class="exam-title">第 9 份試卷（挑戰）</div><div class="exam-meta">範圍：第6～10單元 ／ 班級：________ 姓名：________</div></div>
+    <div class="exam-info-right"><div class="score-label">總分</div><div class="score-val">100 分</div></div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num">一</div><div class="section-title">填空題</div><div class="section-points">每題 2 分，共 20 分</div></div>
+    <div class="section-body">
+      <div class="q-row"><span class="q-num">(1)</span><span class="q-content">2公斤030公克＝<span class="blank">　　　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(2)</span><span class="q-content">6180公克＝<span class="blank">　　</span>公斤<span class="blank">　　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(3)</span><span class="q-content">7個0.1合起來是<span class="blank">　　　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(4)</span><span class="q-content"><span class="fraction"><span class="num">9</span><span class="den">9</span></span>＝<span class="blank">　　</span>，1＝<span class="fraction"><span class="num">　</span><span class="den">8</span></span>。</span></div>
+      <div class="q-row"><span class="q-num">(5)</span><span class="q-content">420÷7＝<span class="blank">　　</span>，驗算：<span class="blank">　　</span>×7＝<span class="blank">　　　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(6)</span><span class="q-content"><span class="fraction"><span class="num">4</span><span class="den">7</span></span>＋<span class="fraction"><span class="num">2</span><span class="den">7</span></span>＝<span class="blank">　　　</span>，1－<span class="fraction"><span class="num">5</span><span class="den">9</span></span>＝<span class="blank">　　　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(7)</span><span class="q-content">0.4＋0.5＝<span class="blank">　　　</span>，0.9－0.3＝<span class="blank">　　　</span>。</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num green">二</div><div class="section-title">比大小</div><div class="section-points">每題 2 分，共 8 分</div></div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="q-row"><span class="q-num">(1)</span><span class="q-content">6.7 <span class="blank-box"></span> 6.70</span></div>
+        <div class="q-row"><span class="q-num">(2)</span><span class="q-content">1.0 <span class="blank-box"></span> 0.9</span></div>
+        <div class="q-row"><span class="q-num">(3)</span><span class="q-content"><span class="fraction"><span class="num">5</span><span class="den">8</span></span> <span class="blank-box"></span> <span class="fraction"><span class="num">7</span><span class="den">8</span></span></span></div>
+        <div class="q-row"><span class="q-num">(4)</span><span class="q-content">5000公克 <span class="blank-box"></span> 5公斤</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num">三</div><div class="section-title">計算題</div><div class="section-points">每題 3 分，共 21 分</div></div>
+    <div class="section-body">
+      <div class="calc-grid">
+        <div class="calc-item">(1) <span class="fraction"><span class="num">8</span><span class="den">15</span></span>＋<span class="fraction"><span class="num">5</span><span class="den">15</span></span>＝<div class="ans-space"></div></div>
+        <div class="calc-item">(2) 1－<span class="fraction"><span class="num">7</span><span class="den">10</span></span>＝<div class="ans-space"></div></div>
+        <div class="calc-item">(3) 9.5＋3.8＝<div class="ans-space"></div></div>
+        <div class="calc-item">(4) 20.4－8.7＝<div class="ans-space"></div></div>
+        <div class="calc-item">(5) 672÷6＝<div class="ans-space"></div></div>
+        <div class="calc-item">(6) 803÷5＝<div class="ans-space"></div></div>
+        <div class="calc-item">(7) 9kg720g＋4kg580g＝<div class="ans-space"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num green">四</div><div class="section-title">下面是四年甲班同學最喜歡的運動調查表，看表回答問題</div><div class="section-points">每題 3 分，共 15 分</div></div>
+    <div class="section-body">
+      <table class="data-table">
+        <tr><th>運動</th><th>籃球</th><th>足球</th><th>游泳</th><th>羽毛球</th><th>跳繩</th><th>合計</th></tr>
+        <tr><td>人數</td><td>12</td><td>8</td><td>15</td><td>6</td><td>9</td><td>50</td></tr>
+      </table>
+      <div style="margin-top:12px">
+        <div class="q-row"><span class="q-num">(1)</span><span class="q-content">最受歡迎的運動是（<span class="blank">　　</span>），有（<span class="blank">　　</span>）人。</span></div>
+        <div class="q-row"><span class="q-num">(2)</span><span class="q-content">籃球比足球多幾人喜歡？<span class="blank">　　</span>人。</span></div>
+        <div class="q-row"><span class="q-num">(3)</span><span class="q-content">喜歡游泳和羽毛球的合計有幾人？<span class="blank">　　</span>人。</span></div>
+        <div class="q-row"><span class="q-num">(4)</span><span class="q-content">喜歡哪兩種運動的人數加起來剛好等於喜歡籃球的人數？<span class="blank">　　　　　　　　　　</span>。</span></div>
+        <div class="q-row"><span class="q-num">(5)</span><span class="q-content">全班有幾人？<span class="blank">　　</span>人。其中喜歡游泳的占幾人？<span class="blank">　　</span>人。</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num">五</div><div class="section-title">先直式計算，再驗算</div><div class="section-points">共 6 分</div></div>
+    <div class="section-body">
+      <div class="q-row"><span class="q-content">847÷6＝（<span class="blank">　　</span>）…（<span class="blank">　　</span>）</span></div>
+      <div class="work-space" style="min-height:80px">直式計算空間：</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num green">六</div><div class="section-title">應用題</div><div class="section-points">每題 6 分，共 30 分</div></div>
+    <div class="section-body">
+      <div class="word-problem">(1) 有一段木材長 <span class="fraction"><span class="num">11</span><span class="den">14</span></span> 公尺，用了 <span class="fraction"><span class="num">5</span><span class="den">14</span></span> 公尺，剩幾公尺？<div class="work-space">算式：</div><div class="ans-line">答：剩下 <span class="blank">　　　　</span> 公尺。</div></div>
+      <div class="word-problem">(2) 一瓶果汁有 1.8公升，喝掉 0.9公升，剩幾公升？<div class="work-space">算式：</div><div class="ans-line">答：剩下 <span class="blank">　　　</span> 公升。</div></div>
+      <div class="word-problem">(3) 學校買了 8箱礦泉水，每箱12瓶，分給6個班，每班幾瓶？<div class="work-space">算式：</div><div class="ans-line">答：每班 <span class="blank">　　</span> 瓶。</div></div>
+      <div class="word-problem">(4) 一盒巧克力有9顆，買了 <span class="fraction"><span class="num">8</span><span class="den">9</span></span> 盒，吃了1顆，還剩幾顆？<div class="work-space">算式：</div><div class="ans-line">答：還剩 <span class="blank">　　</span> 顆。</div></div>
+      <div class="word-problem">(5) 一袋米重 5公斤400公克，買了3袋，共重幾公斤幾公克？<div class="work-space">算式：</div><div class="ans-line">答：共重 <span class="blank">　　</span> 公斤 <span class="blank">　　</span> 公克。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 試卷 10 挑戰 ===== -->
+<div class="exam-paper" id="exam-10">
+  <div class="exam-header-card">
+    <div><div class="exam-title">第 10 份試卷（挑戰）</div><div class="exam-meta">範圍：第6～10單元 ／ 班級：________ 姓名：________</div></div>
+    <div class="exam-info-right"><div class="score-label">總分</div><div class="score-val">100 分</div></div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num">一</div><div class="section-title">填空題</div><div class="section-points">每題 2 分，共 20 分</div></div>
+    <div class="section-body">
+      <div class="q-row"><span class="q-num">(1)</span><span class="q-content">10公斤005公克＝<span class="blank">　　　　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(2)</span><span class="q-content">12360公克＝<span class="blank">　　</span>公斤<span class="blank">　　　</span>公克</span></div>
+      <div class="q-row"><span class="q-num">(3)</span><span class="q-content">9個0.1合起來是<span class="blank">　　　</span>，也就是 <span class="fraction"><span class="num">　</span><span class="den">10</span></span>。</span></div>
+      <div class="q-row"><span class="q-num">(4)</span><span class="q-content">1＝<span class="fraction"><span class="num">　</span><span class="den">6</span></span>＝<span class="fraction"><span class="num">　</span><span class="den">12</span></span>。</span></div>
+      <div class="q-row"><span class="q-num">(5)</span><span class="q-content">630÷9＝<span class="blank">　　</span>，<span class="blank">　　</span>×9＝630。</span></div>
+      <div class="q-row"><span class="q-num">(6)</span><span class="q-content"><span class="fraction"><span class="num">7</span><span class="den">12</span></span>＋<span class="fraction"><span class="num">5</span><span class="den">12</span></span>＝<span class="blank">　　</span>，1－<span class="fraction"><span class="num">3</span><span class="den">8</span></span>＝<span class="blank">　　　</span>。</span></div>
+      <div class="q-row"><span class="q-num">(7)</span><span class="q-content">2.4＋3.8＝<span class="blank">　　　</span>，8.5－2.9＝<span class="blank">　　　</span>。</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num green">二</div><div class="section-title">比大小</div><div class="section-points">每題 2 分，共 8 分</div></div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="q-row"><span class="q-num">(1)</span><span class="q-content">9.9 <span class="blank-box"></span> 9.0</span></div>
+        <div class="q-row"><span class="q-num">(2)</span><span class="q-content"><span class="fraction"><span class="num">9</span><span class="den">10</span></span> <span class="blank-box"></span> 0.9</span></div>
+        <div class="q-row"><span class="q-num">(3)</span><span class="q-content"><span class="fraction"><span class="num">7</span><span class="den">9</span></span> <span class="blank-box"></span> <span class="fraction"><span class="num">8</span><span class="den">9</span></span></span></div>
+        <div class="q-row"><span class="q-num">(4)</span><span class="q-content">6公斤 <span class="blank-box"></span> 5999公克</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num">三</div><div class="section-title">計算題</div><div class="section-points">每題 3 分，共 21 分</div></div>
+    <div class="section-body">
+      <div class="calc-grid">
+        <div class="calc-item">(1) <span class="fraction"><span class="num">9</span><span class="den">14</span></span>＋<span class="fraction"><span class="num">4</span><span class="den">14</span></span>＝<div class="ans-space"></div></div>
+        <div class="calc-item">(2) 1－<span class="fraction"><span class="num">8</span><span class="den">11</span></span>＝<div class="ans-space"></div></div>
+        <div class="calc-item">(3) 6.8＋7.5＝<div class="ans-space"></div></div>
+        <div class="calc-item">(4) 13.2－9.7＝<div class="ans-space"></div></div>
+        <div class="calc-item">(5) 945÷9＝<div class="ans-space"></div></div>
+        <div class="calc-item">(6) 605÷7＝<div class="ans-space"></div></div>
+        <div class="calc-item">(7) 15kg080g－8kg390g＝<div class="ans-space"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num green">四</div><div class="section-title">下面是小花一週各科目功課完成所需時間（分鐘）記錄表，看表回答問題</div><div class="section-points">每題 3 分，共 15 分</div></div>
+    <div class="section-body">
+      <table class="data-table" style="font-size:13px">
+        <tr><th>科目</th><th>週一</th><th>週二</th><th>週三</th><th>週四</th><th>週五</th><th>合計</th></tr>
+        <tr><td>數學</td><td>25</td><td>40</td><td>30</td><td>35</td><td>20</td><td>150</td></tr>
+        <tr><td>國語</td><td>30</td><td>35</td><td>45</td><td>20</td><td>30</td><td>160</td></tr>
+        <tr><td>自然</td><td>15</td><td>20</td><td>10</td><td>25</td><td>30</td><td>100</td></tr>
+      </table>
+      <div style="margin-top:12px">
+        <div class="q-row"><span class="q-num">(1)</span><span class="q-content">一週花最多時間的科目是（<span class="blank">　　</span>），共（<span class="blank">　　</span>）分鐘。</span></div>
+        <div class="q-row"><span class="q-num">(2)</span><span class="q-content">週二三科合計花幾分鐘？<span class="blank">　　</span>分鐘。</span></div>
+        <div class="q-row"><span class="q-num">(3)</span><span class="q-content">國語比自然一週多花幾分鐘？<span class="blank">　　</span>分鐘。</span></div>
+        <div class="q-row"><span class="q-num">(4)</span><span class="q-content">哪天國語花最久？是（<span class="blank">　　</span>），花了（<span class="blank">　　</span>）分鐘。</span></div>
+        <div class="q-row"><span class="q-num">(5)</span><span class="q-content">三科一週合計共花（<span class="blank">　　　</span>）分鐘。</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num">五</div><div class="section-title">先直式計算，再驗算</div><div class="section-points">共 6 分</div></div>
+    <div class="section-body">
+      <div class="q-row"><span class="q-content">912÷8＝（<span class="blank">　　</span>）</span></div>
+      <div class="work-space" style="min-height:80px">直式計算空間：</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-num green">六</div><div class="section-title">應用題</div><div class="section-points">每題 6 分，共 30 分</div></div>
+    <div class="section-body">
+      <div class="word-problem">(1) 有 <span class="fraction"><span class="num">13</span><span class="den">15</span></span> 公升的果汁，倒出 <span class="fraction"><span class="num">6</span><span class="den">15</span></span> 公升後，還剩幾公升？<div class="work-space">算式：</div><div class="ans-line">答：剩下 <span class="blank">　　　　</span> 公升。</div></div>
+      <div class="word-problem">(2) 爸爸體重是75.6公斤，小明體重是爸爸的一半少 3.8公斤，小明幾公斤？<div class="work-space">算式：</div><div class="ans-line">答：小明 <span class="blank">　　　</span> 公斤。</div></div>
+      <div class="word-problem">(3) 全校864人，分成6個年級，每個年級再分成4班，每班幾人？<div class="work-space">算式：</div><div class="ans-line">答：每班 <span class="blank">　　</span> 人。</div></div>
+      <div class="word-problem">(4) 一盒餅乾重 450公克，買了8盒，共重幾公斤幾公克？<div class="work-space">算式：</div><div class="ans-line">答：共重 <span class="blank">　　</span> 公斤 <span class="blank">　　</span> 公克。</div></div>
+      <div class="word-problem">(5) 媽媽有一段布長 <span class="fraction"><span class="num">9</span><span class="den">12</span></span> 公尺，做衣服用了 <span class="fraction"><span class="num">4</span><span class="den">12</span></span> 公尺，又買回 <span class="fraction"><span class="num">5</span><span class="den">12</span></span> 公尺，現在共有幾公尺？<div class="work-space">算式：</div><div class="ans-line">答：共有 <span class="blank">　　　　</span> 公尺。</div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<script>
+function switchExam() {
+  const sel = document.getElementById('examSelect');
+  const val = sel.value;
+  document.querySelectorAll('.exam-paper').forEach(p => p.classList.remove('active'));
+  document.getElementById('exam-' + val).classList.add('active');
+  const badge = document.getElementById('currentBadge');
+  const isBasic = val <= 2;
+  badge.textContent = isBasic ? '基礎' : '挑戰';
+  badge.className = 'exam-badge ' + (isBasic ? 'badge-basic' : 'badge-challenge');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
